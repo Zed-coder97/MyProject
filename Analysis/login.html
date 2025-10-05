@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Login - Census</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="login.css">
+<script src="https://accounts.google.com/gsi/client" async defer></script>
+</head>
+<body>
+
+<header>
+  <div>Cen<span class="title">sus</span></div>
+  <select id="language">
+    <option value="en" selected>English</option>
+    <option value="fa">Persian</option>
+  </select>
+</header>
+
+<div class="container">
+  <div class="logo">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/a/ab/Logo_TV_2015.png" alt="Logo">
+  </div>
+  <h2>Log in</h2>
+  <input id="login-email" type="email" placeholder="Email" required>
+  <input id="login-password" type="password" placeholder="Password" required>
+
+  <div class="flex-row">
+    <div class="reset-text" id="resetLoginText">Reset</div>
+    <div class="forgot-password" id="forgotPassword">Forgot password?</div>
+  </div>
+
+  <button class="btn" id="loginBtn">Log In</button>
+  <button id="googleSignInBtn" class="google-btn">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/5/53/Google_%22G%22_Logo.svg" alt="Google">
+    Continue with Google
+  </button>
+  <p onclick="window.location.href='sign.html'">Don’t have an account? <span class="signText">Sign up</span></p>
+</div>
+
+<footer class="footer">
+  © 2025 Census. All rights reserved. | Privacy Policy | Terms of Service | Contact
+</footer>
+
+<script src="login.js"></script>
+</body>
+</html>

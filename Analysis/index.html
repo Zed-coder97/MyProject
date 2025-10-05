@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Census Survey</title>
+  <link rel="stylesheet" href="index.css" />
+  <link rel="website icon" href="image/dogu.png">
+  <link rel="stylesheet" href="https://cdn-uicons.flaticon.com/2.3.0/uicons-brands/css/uicons-brands.css">
+  <link rel="stylesheet" href="https://cdn-uicons.flaticon.com/2.1.0/uicons-regular-rounded/css/uicons-regular-rounded.css">
+  <script src="https://cdn.jsdelivr.net/npm/tesseract.js@4.1.1/dist/tesseract.min.js"></script>
+</head>
+
+<body>
+
+
+
+
+  <header class="navbar">
+    <div class="navbar-container">
+      <div class="logo"> Census</div>
+      <button class="hamburger" id="hamburger">&#9776;</button>
+      <nav class="nav-links desktop-nav">
+        <a href="#">Home</a>
+        <a href="#">Contact</a>
+        <a href="#">Help</a>
+        <a href="#">👤</a>
+        <select>
+          <option>English</option>
+          <option>Persian</option>
+        </select>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Sidebar for Mobile -->
+  <div class="mobile-sidebar" id="mobileSidebar">
+    <button class="close-btn" id="closeSidebar">&times;</button>
+    <a href="#">Home</a>
+    <a href="#">Contact</a>
+    <a href="#">Help</a>
+    <a href="#">Profile</a>
+    <select>
+      <option>English</option>
+      <option>Persian</option>
+    </select>
+  </div>
+  <div class="overlay" id="overlay"></div>
+
+
+
+  <main class="container">
+    <!-- ---------------------------------------------------------Title Subtitle part-->
+    <section class="form-section">
+      <div class="left-form">
+        <div class="top-fields">
+          <label class="editable-label">
+            <span class="label-text">Title</span>
+            <button type="button" class="edit-btn"><i class="fi fi-rr-edit"></i></button>
+            <input type="text" placeholder="Optional" />
+          </label>
+
+          <label class="editable-label">
+            <span class="label-text">Subtitle</span>
+            <button type="button" class="edit-btn"><i class="fi fi-rr-edit"></i></button>
+            <input type="text" placeholder="Optional" />
+          </label>
+        </div>
+
+        <div class="bottom-fields">
+          <label class="editable-label no-edit">
+            <span class="label-text">Date</span>
+            <!-- No edit button -->
+            <input type="date" placeholder="Optional" />
+          </label>
+
+          <label class="editable-label">
+            <span class="label-text">Name</span>
+            <button type="button" class="edit-btn"><i class="fi fi-rr-edit"></i></button>
+            <input type="text" placeholder="Optional" />
+          </label>
+
+          <label class="editable-label">
+            <span class="label-text">Subject</span>
+            <button type="button" class="edit-btn"><i class="fi fi-rr-edit"></i></button>
+            <input type="text" placeholder="Optional" />
+          </label>
+
+          <label class="editable-label">
+            <span class="label-text">Gender</span>
+            <button type="button" class="edit-btn"><i class="fi fi-rr-edit"></i></button>
+            <input type="text" placeholder="Optional" />
+          </label>
+
+          <label class="editable-label">
+            <span class="label-text">Group</span>
+            <button type="button" class="edit-btn"><i class="fi fi-rr-edit"></i></button>
+            <input type="text" placeholder="Optional" />
+          </label>
+
+          <label class="editable-label">
+            <span class="label-text">ID</span>
+            <button type="button" class="edit-btn"><i class="fi fi-rr-edit"></i></button>
+            <input type="text" placeholder="Optional" />
+          </label>
+        </div>
+        <p class="left-form-alert">If any field is left blank, it will not be generated automatically</p>
+      </div>
+
+      <!-- Modal for editing labels -->
+      <div class="modal-overlay" id="modalOverlay">
+        <div class="modal">
+          <h2>Edit Label</h2>
+          <input type="text" id="modalInput" />
+          <div class="modal-buttons">
+            <button class="ok-btn" id="modalOk">OK</button>
+            <button class="cancel-btn" id="modalCancel">Cancel</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- -------------------------------------------------------upload file -->
+      <div class="file-upload">
+        <div class="upload-box" title="Avoid uploading different data photos.">
+          <p>📄<br />Drag and drop file here</p>
+          <button id="uploadBtn">Upload Image</button>
+          <input type="file" id="imageInput" accept="image/*" />
+          <div id="loader">⏳ Processing image...</div>
+        </div>
+      </div>
+    </section>
+    <!-- ---------------------------------------------------------qustion and option part-->
+    <section class="question-card">
+      <div class="middel">
+        <table id="middel_table" class="main_table">
+          <tr>
+            <td colspan="3">
+              <p style="margin-left: 30px;">Type your qustion !</p>
+            </td>
+            <td><input type="text" placeholder="option1" class="option_title"></td>
+            <td><input type="text" placeholder="option2" class="option_title"></td>
+            <td class="add_option_cul"><button id="addOptionBtn" class="add_option"><i
+                  class="fi fi-rr-plus"></i></button>
+            </td>
+
+          </tr>
+          <tr>
+            <td class="add_qustion_cul"><button class="add_qustion"><i class="fi fi-rr-plus"></i></button>
+            </td>
+            <td class="number_cul">
+              <p>1</p>
+            </td>
+            <td class="input_qustion_cul"><input style="width: 70%;" type="text" placeholder="Sample qustion...? "></td>
+            <td class="check_box_cul"><input name="a" type="radio" style="width: 15px; margin-left: 35px;">
+            </td>
+            <td class="check_box_cul"><input name="a" type="radio" style="width: 15px; margin-left: 35px;">
+            </td>
+            <td class="add_option_cul"><button class="remove_option" disabled>-</button></td>
+
+          </tr>
+
+
+        </table>
+        <button class="generate_button" id="generate_button">Generate table <i class="fi fi-rr-magic-wand"></i></button>
+      </div>
+    </section>
+    <!-- ---------------------------------------------------------Demo percentage-->
+    <section class="results" id="footer">
+      <div class="result-bar">
+        <div class="label">Option 1</div>
+        <div class="bar">
+          <div class="fill" style="width: 52%"></div>
+        </div>
+        <span>52%</span>
+      </div>
+      <div class="result-bar">
+        <div class="label">Option 2</div>
+        <div class="bar">
+          <div class="fill" style="width: 37%"></div>
+        </div>
+        <span>37%</span>
+      </div>
+    </section>
+  </main>
+  <!-- -----------------------------------------------------------loader    for copy tabel-->
+  <div id="loadingOverlay">
+    <div class="loader"></div>
+    <p>Generating your copy, please wait...</p>
+  </div>
+  <!------------------------------------------------------------- footer part -->
+  <footer class="footer">
+    <div class="footer-container">
+      <!-- Logo and Social -->
+      <div class="footer-logo-social">
+        <div class="logo-text">
+          <h2>Cen<span class="highlight">sus</span></h2>
+          <p>Data Analysis</p>
+        </div>
+        <div class="social-icons">
+          <a href="#"><i class="fi fi-brands-instagram"></i></a>
+          <a href="#"><i class="fi fi-brands-telegram"></i></a>
+          <a href="#"><i class="fi fi-brands-whatsapp"></i></a>
+          <a href="#"><i class="fi fi-brands-twitter-alt"></i></a>
+          <a href="#"><i class="fi fi-brands-github"></i></a>
+        </div>
+      </div>
+
+      <!-- Footer Links -->
+      <div class="footer-links">
+        <div class="link-column">
+          <h4>About</h4>
+          <a href="#">About Us</a>
+          <a href="#">Census Data</a>
+          <a href="#">Terms of Use</a>
+        </div>
+        <div class="link-column">
+          <h4>Products</h4>
+          <a href="#">Contact Us</a>
+          <a href="#">Printline</a>
+          <a href="#">Privacy Policy</a>
+        </div>
+        <div class="link-column">
+          <h4>Community</h4>
+          <a href="#">Disclaimer</a>
+          <a href="#">Percentage Analysis</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      © 2025 Census Data Analysis. All rights reserved.
+    </div>
+  </footer>
+
+</body>
+
+<script src="index.js"></script>
+
+
+
+</html>
